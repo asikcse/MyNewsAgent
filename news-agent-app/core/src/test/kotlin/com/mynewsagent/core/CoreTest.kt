@@ -217,6 +217,8 @@ class CoreTest {
             assertEquals(sites.size, sites.map { it.url }.toSet().size)
             for (s in sites) assertEquals(s.url, Urls.fromInput(s.url))
         }
+        assertEquals(mapOf(Suggestions.BANGLADESH to 15, Suggestions.INTERNATIONAL to 5), Suggestions.topSites.groupingBy { it.group }.eachCount())
+        for (s in Suggestions.topSites + Suggestions.refusedSites) assertEquals(s.url, Urls.fromInput(s.url))
         assertTrue("IPO" in Suggestions.keywordsFor("Share market", "")); assertTrue("বিকাশ" in Suggestions.keywordsFor("", "মোবাইল ব্যাংকিং নিয়ে খবর"))
         assertEquals(emptyList(), Suggestions.keywordsFor("", ""))
     }
@@ -235,5 +237,16 @@ class CoreTest {
         routes["/r"] = html("<main><p>This release fixes several problems.</p><ul>" + (1..8).joinToString("") { "<li>Fix number $it for the payment timeout on slow phones</li>" } + "</ul><div><pre>" + "0a1b2c3d ".repeat(400) + "</pre></div></main>")
         val a = collect().articles.single()
         assertTrue("payment timeout" in a.text); assertFalse("0a1b2c3d" in a.text)
+    }
+
+    @Test fun readsStoriesThatArriveHiddenOrOnlyAsData() {
+        val url = "https://news.example/a".toHttpUrl()
+        val story = (1..4).joinToString("") { "<p>Paragraph $it of the story says something long enough to be read as real text by the app.</p>" }
+        fun text(html: String) = PageReader.article(PageReader.parse(html.toByteArray(), "utf-8", url), url).text
+        assertTrue("Paragraph 4" in text("<body><main>Loading</main><div hidden id=\"S:1\"><article>$story</article></div></body>"))
+        assertEquals("", text("<body><div hidden id=\"menu\"><article>$story</article></div></body>"))
+        val escaped = story.replace("<", "&lt;").replace(">", "&gt;")
+        val fromData = text("<body><h1>T</h1><script type=\"application/ld+json\">{\"@type\":\"NewsArticle\",\"articleBody\":\"$escaped\"}</script></body>")
+        assertEquals(4, fromData.lines().size); assertTrue(fromData.startsWith("Paragraph 1"))
     }
 }

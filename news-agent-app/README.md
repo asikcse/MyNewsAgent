@@ -16,6 +16,7 @@ gradle :app:connectedDebugAndroidTest   # database, screens and the matching mod
 - `-PmlDir=...` points at the model library, `-PsigningDir=...` at the signing key. Both default to sibling folders.
 - Updates install over an earlier version only when signed with the same key, so keep `../news-agent-signing` safe and private.
 - Release builds are 64-bit ARM only. Shrinking is off because it has not been tested with the model runtimes.
+- To read every suggested top site for real: `LIVE_SITES=top gradle :core:test --tests "*SitesTest" -i`. Only add a site to `Suggestions.topSites` without a note after it passes.
 - To try a real site: `LIVE_SOURCE=https://example.com/news gradle :core:test --tests "*LiveTest" -i`.
 - Do not raise ONNX Runtime above 1.28.0: later Android builds report usage to Microsoft.
 
@@ -26,3 +27,6 @@ gradle :app:connectedDebugAndroidTest   # database, screens and the matching mod
 - `app/data/` database and settings. `app/ui/` screens.
 
 The web client never sees interests or reading history, and article text never reaches the web client.
+
+"Read original" opens the publisher's page in a browser inside the app. That page is loaded only on a tap and behaves
+like any browser, so the publisher can set its own cookies there. Third-party cookies are refused, and the agent never reads that page.

@@ -48,12 +48,13 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.mynewsagent.app.NewsApp
 import com.mynewsagent.app.agent.CheckStatus
+import com.mynewsagent.app.agent.Look
 import com.mynewsagent.app.data.ArticleItem
 import com.mynewsagent.app.data.RankState
 import kotlinx.coroutines.launch
 
 @Composable
-fun BriefingScreen(app: NewsApp, snackbar: SnackbarHostState, open: (String) -> Unit, go: (Tab) -> Unit) {
+fun BriefingScreen(app: NewsApp, snackbar: SnackbarHostState, open: (String) -> Unit, showCheck: () -> Unit, go: (Tab) -> Unit) {
     val ranked by remember { app.dao.briefing() }.collectAsState(null)
     val unranked by remember { app.dao.unranked() }.collectAsState(emptyList())
     val topics by remember { app.dao.topics() }.collectAsState(null)
@@ -61,6 +62,7 @@ fun BriefingScreen(app: NewsApp, snackbar: SnackbarHostState, open: (String) -> 
     val status by remember { app.scheduler.status }.collectAsState(CheckStatus())
     val settings by app.settings.state.collectAsState()
     val problem by app.agent.modelProblem.collectAsState()
+    val log by app.agent.log.collectAsState()
     val scope = rememberCoroutineScope()
 
     var topic by rememberSaveable { mutableStateOf<Long?>(null) }
@@ -82,9 +84,12 @@ fun BriefingScreen(app: NewsApp, snackbar: SnackbarHostState, open: (String) -> 
     }
 
     Column(Modifier.fillMaxSize()) {
-        ScreenTitle("Briefing") { if (ready) Button({ app.scheduler.checkNow() }, enabled = !status.running) { Text("Check now") } }
+        ScreenTitle("Briefing") { if (ready) Button({ app.scheduler.checkNow(); showCheck() }, enabled = !status.running) { Text("Check now") } }
         if (status.running) LinearProgressIndicator(Modifier.fillMaxWidth())
         status.text?.let { Text(it, Modifier.padding(horizontal = 20.dp, vertical = 6.dp), MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium) }
+        if (status.running || log.found.isNotEmpty()) TextButton(showCheck, Modifier.padding(horizontal = 8.dp)) {
+            Text(if (status.running) "Watch the check" else "See the latest check: ${log.found.size} headlines, ${log.found.values.count { it.look == Look.MATCHED }} matched")
+        }
         LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 24.dp)) {
             if (!ready) item { SetupCard(t.isNotEmpty(), s.isNotEmpty(), settings.intervalHours > 0, go) }
             if (problem != null) item {
@@ -171,17 +176,5 @@ fun ArticleCard(a: ArticleItem, open: () -> Unit, save: () -> Unit, dismiss: (()
             if (dismiss != null) IconButton(dismiss) { Icon(Icons.Outlined.Close, "Dismiss") }
         }
         HorizontalDivider(Modifier.padding(end = 12.dp), color = MaterialTheme.colorScheme.outlineVariant)
-    }
-}
-
-@Composable
-fun SavedScreen(app: NewsApp, open: (String) -> Unit) {
-    val saved by remember { app.dao.saved() }.collectAsState(null)
-    val scope = rememberCoroutineScope()
-    val list = saved ?: return
-    Column(Modifier.fillMaxSize()) {
-        ScreenTitle("Saved")
-        if (list.isEmpty()) Empty("Nothing saved", "Save an article to keep it here. Saved summaries work offline.")
-        LazyColumn { items(list, key = { it.url }) { a -> ArticleCard(a, { open(a.url) }, { scope.launch { app.dao.setSaved(a.url, !a.saved) } }, null) } }
     }
 }

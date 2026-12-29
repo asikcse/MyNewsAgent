@@ -107,7 +107,7 @@ fun InterestPicker(app: NewsApp, existing: List<TopicRow>, close: () -> Unit, wr
             Text("Choose the language of the sites you read.", color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodySmall)
         }
         val ideas = Suggestions.interests(lang)
-        val sections = if (all) ideas.groupBy { it.group }.toList() else listOf("" to ideas.take(FIRST))
+        val sections = if (all) ideas.groupBy { it.group }.toList() else listOf("" to ideas.take(Suggestions.COMMON))
         LazyColumn(Modifier.weight(1f)) {
             sections.forEach { (group, list) ->
                 if (group.isNotEmpty()) item(key = "group $group") { Text(group, Modifier.padding(start = 20.dp, top = 16.dp), MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.titleSmall) }

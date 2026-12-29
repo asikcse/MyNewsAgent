@@ -6,6 +6,7 @@ import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.rule.GrantPermissionRule
 import com.mynewsagent.app.agent.Agent
+import com.mynewsagent.app.agent.Look
 import com.mynewsagent.app.agent.ModelFiles
 import com.mynewsagent.app.agent.Notifier
 import com.mynewsagent.app.data.DbEmbeddingCache
@@ -92,6 +93,23 @@ class AgentTest {
         assertEquals(url("/a"), a.url); assertEquals("Payments", a.topicName); assertNotNull(a.summary)
         assertNull(agent.details(a.url)); assertNotNull(dao.article(a.url)!!.details)
         assertEquals(RankState.NOT_RELEVANT, dao.article(url("/b"))!!.state)
+    }
+
+    @Test fun checkShowsWhatBecameOfEachHeadline() = runBlocking<Unit> {
+        source(); topic(); settings.update { it.copy(excluded = listOf("lottery")) }
+        article("/a", "Shops get payout money."); article("/copy", "Shops get payout money."); article("/b", "Cricket."); article("/c", "A payout lottery.")
+        routes["/gone"] = { MockResponse().setResponseCode(500) }
+        feed("/a" to "Payout news", "/copy" to "Payout again", "/b" to "Cricket", "/c" to "Lottery", "/gone" to "Broken")
+        agent.fetchAll(matching = true)
+        val a = agent.log.value.found[url("/a")]!!
+        assertEquals(Look.MATCHED, a.look, "matched before the last step"); assertEquals("Payments", a.topic); assertEquals(listOf("payout"), a.words)
+        agent.rank(); agent.finishLog()
+        fun look(p: String) = agent.log.value.found[url(p)]!!.look
+        assertEquals(listOf(Look.MATCHED, Look.DUPLICATE, Look.NOT_MATCHED, Look.EXCLUDED, Look.NOT_READ), listOf("/a", "/copy", "/b", "/c", "/gone").map(::look))
+        // A second check costs no article requests, yet still explains every headline.
+        agent.fetchAll(matching = true); agent.rank(); agent.finishLog()
+        assertEquals(5, agent.log.value.found.size); assertEquals(Look.MATCHED, look("/a")); assertEquals(Look.DUPLICATE, look("/copy"))
+        settings.update { it.copy(excluded = emptyList()) }
     }
 
     @Test fun sameTextAtTwoAddressesIsShownOnce() = runBlocking<Unit> {

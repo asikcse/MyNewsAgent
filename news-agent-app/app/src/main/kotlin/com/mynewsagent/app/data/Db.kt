@@ -139,6 +139,7 @@ interface NewsDao {
     @Transaction suspend fun deleteSource(id: Long) { deleteArticlesOf(id); deleteSourceRow(id) }
 
     @Query("SELECT $ITEM FROM articles WHERE $VISIBLE AND state = 'RANKED' ORDER BY score DESC, publishedAt DESC") fun briefing(): Flow<List<ArticleItem>>
+    @Query("SELECT $ITEM FROM articles WHERE $VISIBLE AND state = 'RANKED' ORDER BY COALESCE(publishedAt, fetchedAt) DESC") fun picked(): Flow<List<ArticleItem>>
     @Query("SELECT $ITEM FROM articles WHERE $VISIBLE AND state IN ('NEW', 'UNSUPPORTED_LANGUAGE') ORDER BY COALESCE(publishedAt, fetchedAt) DESC LIMIT 200") fun unranked(): Flow<List<ArticleItem>>
     @Query("SELECT $ITEM FROM articles WHERE saved = 1 ORDER BY COALESCE(publishedAt, fetchedAt) DESC") fun saved(): Flow<List<ArticleItem>>
     @Query("SELECT * FROM articles WHERE url = :url") fun articleFlow(url: String): Flow<ArticleRow?>

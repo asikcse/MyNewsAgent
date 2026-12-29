@@ -35,7 +35,6 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import com.mynewsagent.app.NewsApp
 import com.mynewsagent.app.data.toLines
@@ -43,10 +42,9 @@ import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ArticleScreen(app: NewsApp, url: String, back: () -> Unit) {
+fun ArticleScreen(app: NewsApp, url: String, read: (String) -> Unit, back: () -> Unit) {
     val row by remember(url) { app.dao.articleFlow(url) }.collectAsState(null)
     val scope = rememberCoroutineScope()
-    val context = LocalContext.current
     var busy by remember { mutableStateOf(false) }
     var message by remember { mutableStateOf<String?>(null) }
 
@@ -54,6 +52,8 @@ fun ArticleScreen(app: NewsApp, url: String, back: () -> Unit) {
         app.dao.setRead(url, true)
         val a = app.dao.article(url)
         if (a != null && a.summary == null && a.text.isNotBlank()) { busy = true; message = app.agent.summarizeOne(url); busy = false }
+        // Quoting key points is quick. Writing them with a language model is not, so that waits for the button.
+        if (a != null && a.details == null && !a.excerptOnly && a.text.isNotBlank() && !app.engine.canGenerate) app.agent.details(url)
     }
 
     Scaffold(topBar = {
@@ -86,7 +86,7 @@ fun ArticleScreen(app: NewsApp, url: String, back: () -> Unit) {
             }
             if (busy) Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) { CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp); Text("Reading the article on your phone") }
             message?.let { Text(it, color = MaterialTheme.colorScheme.error) }
-            Button({ openOriginal(context, a.url) }, Modifier.fillMaxWidth()) { Text("Read original") }
+            Button({ read(a.url) }, Modifier.fillMaxWidth()) { Text("Read original") }
             if (points.isEmpty()) OutlinedButton({ scope.launch { busy = true; message = app.agent.details(url); busy = false } }, Modifier.fillMaxWidth(), enabled = !busy && !a.excerptOnly) { Text("More details") }
         }
     }

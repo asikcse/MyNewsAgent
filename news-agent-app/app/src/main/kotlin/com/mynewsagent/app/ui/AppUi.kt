@@ -4,7 +4,7 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.BookmarkBorder
+import androidx.compose.material.icons.outlined.Checklist
 import androidx.compose.material.icons.outlined.Interests
 import androidx.compose.material.icons.outlined.Newspaper
 import androidx.compose.material.icons.outlined.Public
@@ -30,7 +30,7 @@ import com.mynewsagent.app.NewsApp
 
 enum class Tab(val label: String, val icon: ImageVector) {
     Briefing("Briefing", Icons.Outlined.Newspaper),
-    Saved("Saved", Icons.Outlined.BookmarkBorder),
+    News("News", Icons.Outlined.Checklist),
     Interests("Interests", Icons.Outlined.Interests),
     Sources("Sources", Icons.Outlined.Public),
     Settings("Settings", Icons.Outlined.Settings),
@@ -43,10 +43,21 @@ fun AppUi(app: NewsApp, requested: String?, onRequestHandled: () -> Unit) {
     val snackbar = remember { SnackbarHostState() }
     val screens = rememberSaveableStateHolder()
 
-    LaunchedEffect(requested) { if (requested != null) { article = requested; onRequestHandled() } }
+    var web by rememberSaveable { mutableStateOf<String?>(null) }
+    var checking by rememberSaveable { mutableStateOf(false) }
+
+    LaunchedEffect(requested) { if (requested != null) { web = null; article = requested; onRequestHandled() } }
+    // Screens on top of the tabs, nearest first. Each keeps its scroll position while another covers it.
+    web?.let { url -> WebScreen(url) { web = null }; return }
     article?.let { url ->
-        BackHandler { article = null }
-        ArticleScreen(app, url) { article = null }
+        val close = { article = null; screens.removeState(url) }
+        BackHandler(onBack = close)
+        screens.SaveableStateProvider(url) { ArticleScreen(app, url, { web = it }, close) }
+        return
+    }
+    if (checking) {
+        BackHandler { checking = false }
+        screens.SaveableStateProvider("check") { CheckScreen(app, { article = it }, { web = it }) { checking = false } }
         return
     }
     BackHandler(tab != Tab.Briefing) { tab = Tab.Briefing }
@@ -64,8 +75,8 @@ fun AppUi(app: NewsApp, requested: String?, onRequestHandled: () -> Unit) {
         Box(Modifier.padding(padding)) {
             screens.SaveableStateProvider(tab) {
                 when (tab) {
-                    Tab.Briefing -> BriefingScreen(app, snackbar, { article = it }, { tab = it })
-                    Tab.Saved -> SavedScreen(app) { article = it }
+                    Tab.Briefing -> BriefingScreen(app, snackbar, { article = it }, { checking = true }, { tab = it })
+                    Tab.News -> NewsScreen(app) { article = it }
                     Tab.Interests -> InterestsScreen(app)
                     Tab.Sources -> SourcesScreen(app, snackbar)
                     Tab.Settings -> SettingsScreen(app)

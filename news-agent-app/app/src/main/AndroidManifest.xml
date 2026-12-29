@@ -19,6 +19,9 @@
         android:theme="@style/Theme.NewsAgent"
         android:usesCleartextTraffic="false">
 
+        <!-- The in-app browser must not send usage statistics to Google. -->
+        <meta-data android:name="android.webkit.WebView.MetricsOptOut" android:value="true" />
+
         <activity
             android:name=".MainActivity"
             android:exported="true"

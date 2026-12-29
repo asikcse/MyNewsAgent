@@ -9,13 +9,13 @@ import kotlin.test.assertEquals
 
 /**
  * Reads every suggested site for real: LIVE_SITES=all gradle :core:test --tests '*SitesTest' -i
- * LIVE_SITES may also be a comma-separated list of addresses to try before suggesting them.
+ * LIVE_SITES=top reads only the top 20. It may also be a comma-separated list of addresses to try before suggesting them.
  */
 class SitesTest {
     @Test fun suggestedSitesCanBeRead() = runBlocking<Unit> {
         val wanted = System.getenv("LIVE_SITES").orEmpty()
         assumeTrue(wanted.isNotEmpty())
-        val urls = if (wanted == "all") Lang.entries.flatMap(Suggestions::sites).map { it.url } else wanted.split(',')
+        val urls = if (wanted == "top") Suggestions.topSites.filter { it.note == null }.map { it.url } else if (wanted == "all") (Suggestions.topSites.filter { it.note == null } + Lang.entries.flatMap(Suggestions::sites)).map { it.url }.distinct() else wanted.split(',')
         val reader = SourceReader(WebClient())
         val failed = urls.map { url -> async { url.takeUnless { check(reader, url) } } }.awaitAll().filterNotNull()
         assertEquals(emptyList(), failed)

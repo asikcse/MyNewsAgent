@@ -17,8 +17,10 @@ import androidx.work.WorkerParameters
 import androidx.work.workDataOf
 import com.mynewsagent.app.NewsApp
 import com.mynewsagent.app.data.SettingsState
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.withContext
 import java.util.Calendar
 import java.util.concurrent.TimeUnit
 
@@ -32,9 +34,13 @@ class CheckWorker(context: Context, params: WorkerParameters) : CoroutineWorker(
         // Some publishers ask for ten seconds between pages; reading gets the first half of the time, matching the rest.
         val deadline = System.currentTimeMillis() + 8 * 60_000
 
-        val (ok, total) = app.agent.fetchAll(until = deadline - 4 * 60_000) { status(it) }
-        status("Matching your interests")
-        val ranked = app.agent.rank()
+        val (ok, total, ranked) = try {
+            val (ok, total) = app.agent.fetchAll(until = deadline - 4 * 60_000, matching = true) { status(it) }
+            status("Matching your interests")
+            Triple(ok, total, app.agent.rank())
+        } finally {
+            withContext(NonCancellable) { app.agent.finishLog() }
+        }
         if (ranked) {
             val settings = app.settings.state.value
             // Notify before the slow summaries so the alert is not lost if Android cuts the run short.

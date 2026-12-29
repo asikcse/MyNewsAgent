@@ -11,6 +11,7 @@ import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import org.jsoup.Jsoup
 import org.jsoup.nodes.Document
 import org.jsoup.nodes.Element
+import org.jsoup.parser.Parser
 
 data class Listing(val publisher: String, val feedUrl: String?, val inside: List<Candidate>, val outside: List<Candidate>)
 
@@ -28,7 +29,10 @@ object PageReader {
     )
     private val notArticles = setOf("tag", "tags", "archive", "photo", "photos", "topic", "topics", "category", "author", "authors", "login", "signin", "register", "subscribe", "about", "contact", "privacy", "terms", "search", "video", "videos", "gallery", "account", "newsletter", "newsletters")
 
-    fun parse(body: ByteArray, charset: String?, url: HttpUrl): Document = Jsoup.parse(body.inputStream(), charset, url.toString())
+    fun parse(body: ByteArray, charset: String?, url: HttpUrl): Document = Jsoup.parse(body.inputStream(), charset, url.toString()).also { doc ->
+        // React sends late parts of a page in hidden blocks that its script then moves into place. They are part of the page.
+        doc.select("div[hidden][id^=S:]").forEach { it.removeAttr("hidden") }
+    }
 
     fun listing(doc: Document, page: HttpUrl): Listing {
         val feed = doc.select("link[rel~=(?i)alternate][type~=(?i)application/(rss|atom)\\+xml]")
@@ -102,7 +106,27 @@ object PageReader {
         val paywalled = Regex("\"isAccessibleForFree\"\\s*:\\s*\"?false", RegexOption.IGNORE_CASE).containsMatchIn(jsonLd) ||
             meta(doc, "article:content_tier").lowercase() in setOf("locked", "metered")
         val name = publisher(doc, url)
-        return Extracted(title, name, published, bodyText(doc), paywalled)
+        var text = bodyText(doc)
+        if (text.length < SHORT) text = dataText(doc).takeIf { it.length > text.length } ?: text
+        return Extracted(title, name, published, text, paywalled)
+    }
+
+    /** The story as the publisher states it in the page's search-engine data, for sites that draw it with a script. */
+    private fun dataText(doc: Document): String {
+        fun find(e: JsonElement, depth: Int): String? = when {
+            depth > 8 -> null
+            e is JsonObject -> (e["articleBody"] as? JsonPrimitive)?.contentOrNull ?: e.values.firstNotNullOfOrNull { find(it, depth + 1) }
+            e is JsonArray -> e.firstNotNullOfOrNull { find(it, depth + 1) }
+            else -> null
+        }
+        val raw = doc.select("script[type=application/ld+json]").firstNotNullOfOrNull { s ->
+            runCatching { find(Json.parseToJsonElement(s.data()), 0) }.getOrNull()
+        } ?: return ""
+        // Some sites escape the HTML once more inside the data.
+        val html = if ("&lt;" in raw) Parser.unescapeEntities(raw, false) else raw
+        val body = Jsoup.parse(html).body()
+        val blocks = body.select("p,li,h2,h3").map { Text.clean(it.text()) }.filter { it.length > 1 }
+        return blocks.ifEmpty { body.wholeText().lines().map(Text::clean).filter { it.isNotEmpty() } }.joinToString("\n").take(MAX_TEXT)
     }
 
     fun description(doc: Document): String = meta(doc, "og:description").ifEmpty { meta(doc, "description") }
@@ -156,5 +180,6 @@ object PageReader {
     private fun meta(doc: Document, key: String) =
         Text.clean(doc.selectFirst("meta[property=$key],meta[name=$key]")?.attr("content").orEmpty())
 
+    private const val SHORT = 280
     private const val MAX_TEXT = 40_000
 }

@@ -80,7 +80,7 @@ fun InterestsScreen(app: NewsApp) {
     Column(Modifier.fillMaxSize()) {
         ScreenTitle("Interests") { Button({ picking = true }) { Text("Add") } }
         LazyColumn {
-            if (list.isEmpty()) item { Empty("What do you want to follow?", "Tap Add to choose from a list, or describe an interest in your own words.") }
+            if (list.isEmpty()) item { Empty("What do you want to follow?", "Choose from 20 common interests, or describe one in your own words.") { Button({ picking = true }) { Text("Choose interests") } } }
             items(list, key = { it.id }) { t ->
                 Column(Modifier.fillMaxWidth().clickable { editing = t.id }.padding(horizontal = 20.dp, vertical = 14.dp), Arrangement.spacedBy(4.dp)) {
                     Row { Text(t.name, Modifier.weight(1f), style = MaterialTheme.typography.titleMedium); Text("Priority ${t.priority}", color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelLarge) }
@@ -185,7 +185,7 @@ fun SourcesScreen(app: NewsApp, snackbar: SnackbarHostState) {
     Column(Modifier.fillMaxSize()) {
         ScreenTitle("Sources") { Button({ adding = true }) { Text("Add") } }
         LazyColumn {
-            if (list.isEmpty()) item { Empty("Where should your agent look?", "Add a website, a section page or an RSS feed. The app only visits sites you approve.") }
+            if (list.isEmpty()) item { Empty("Where should your agent look?", "Choose from 20 top sites, or add any website, section page or RSS feed. The app only visits sites you approve.") { Button({ adding = true }) { Text("Choose sites") } } }
             items(list, key = { it.id }) { s ->
                 Column(Modifier.fillMaxWidth().clickable { editing = s.id }.padding(horizontal = 20.dp, vertical = 14.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
@@ -255,7 +255,7 @@ private fun AddSource(app: NewsApp, existing: List<SourceRow>, close: () -> Unit
             when (val r = app.reader.preview(url, approved)) {
                 is PreviewResult.Ok -> {
                     // A suggested site keeps its clear name; section pages often call themselves only by the site name.
-                    preview = picked?.takeIf { it.url == url }?.let { r.preview.copy(publisher = it.name) } ?: r.preview
+                    preview = picked?.takeIf { it.url == url }?.let { r.preview.copy(publisher = it.name.substringBefore(" (")) } ?: r.preview
                     section = r.preview.outsideSection > 0 && r.preview.headlines.size >= 3
                 }
                 is PreviewResult.NeedsHost -> ask = r.host
@@ -298,29 +298,40 @@ private fun AddSource(app: NewsApp, existing: List<SourceRow>, close: () -> Unit
                 ) { Text("Allow and add") }
             }
             if (preview == null && ask == null) {
-                Text("Or choose a site", style = MaterialTheme.typography.titleLarge)
-                LanguageChoice(lang) { lang = it }
-                val sites = Suggestions.sites(lang)
-                val sections = if (all) sites.groupBy { it.group }.toList() else listOf("" to sites.take(FIRST))
-                sections.forEach { (group, list) ->
-                    if (group.isNotEmpty()) Text(group, color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.titleSmall)
-                    list.forEach { site ->
-                        val has = existing.any { Urls.normalize(it.url) == Urls.normalize(site.url) }
-                        Row(
-                            Modifier.fillMaxWidth().clickable(enabled = !has && !busy) { picked = site; input = site.url; approved = emptySet(); look(); scope.launch { scroll.animateScrollTo(0) } }.padding(vertical = 8.dp),
-                            Arrangement.spacedBy(12.dp), Alignment.CenterVertically,
-                        ) {
-                            Column(Modifier.weight(1f)) {
-                                Text(site.name, style = MaterialTheme.typography.titleMedium)
-                                Text(site.url.removePrefix("https://").removePrefix("www."), color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium, maxLines = 1)
-                            }
-                            if (has) Text("Added", color = MaterialTheme.colorScheme.onSurfaceVariant) else Icon(Icons.Outlined.Add, "Add ${site.name}", tint = MaterialTheme.colorScheme.primary)
-                        }
+                val row = @Composable { site: SiteIdea ->
+                    SiteRow(site, existing.any { Urls.normalize(it.url) == Urls.normalize(site.url) }, !busy) {
+                        picked = site; input = site.url; approved = emptySet(); look(); scope.launch { scroll.animateScrollTo(0) }
                     }
                 }
-                if (!all && sites.size > FIRST) TextButton({ all = true }) { Text("View more") }
+                Text("Or choose from the top 20", style = MaterialTheme.typography.titleLarge)
+                Suggestions.topSites.groupBy { it.group }.forEach { (group, list) -> GroupTitle("$group (${list.size})"); list.forEach { row(it) } }
+                GroupTitle(Suggestions.refusedSites.first().group)
+                Text("These may still work from your phone.", color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium)
+                Suggestions.refusedSites.forEach { row(it) }
+
+                Text("Or follow one section", style = MaterialTheme.typography.titleLarge)
+                LanguageChoice(lang) { lang = it }
+                val top = Suggestions.topSites.map { it.url }
+                val sites = Suggestions.sites(lang).filter { it.url !in top }
+                if (all) sites.groupBy { it.group }.forEach { (group, list) -> GroupTitle(group); list.forEach { row(it) } }
+                else { sites.take(FIRST).forEach { row(it) }; TextButton({ all = true }) { Text("View more") } }
             }
         }
+    }
+}
+
+@Composable
+private fun GroupTitle(text: String) = Text(text, color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.titleSmall)
+
+@Composable
+private fun SiteRow(site: SiteIdea, has: Boolean, enabled: Boolean, choose: () -> Unit) {
+    Row(Modifier.fillMaxWidth().clickable(enabled = !has && enabled, onClick = choose).padding(vertical = 8.dp), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
+        Column(Modifier.weight(1f)) {
+            Text(site.name, style = MaterialTheme.typography.titleMedium)
+            Text(site.url.removePrefix("https://").removePrefix("www.").removeSuffix("/"), color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium, maxLines = 1)
+            if (site.note != null) Text(site.note!!, color = MaterialTheme.colorScheme.secondary, style = MaterialTheme.typography.bodySmall)
+        }
+        if (has) Text("Added", color = MaterialTheme.colorScheme.onSurfaceVariant) else Icon(Icons.Outlined.Add, "Add ${site.name}", tint = MaterialTheme.colorScheme.primary)
     }
 }
 

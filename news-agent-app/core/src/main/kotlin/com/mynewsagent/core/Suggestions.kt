@@ -5,13 +5,19 @@ enum class Lang { EN, BN }
 /** A ready-made interest. The description is what articles are compared with, so it is a full sentence. */
 data class InterestIdea(val group: String, val name: String, val description: String, val keywords: List<String>)
 
-data class SiteIdea(val group: String, val name: String, val url: String)
+data class SiteIdea(val group: String, val name: String, val url: String, val note: String? = null)
 
-/** Everything the user can pick instead of typing. The first entries of each list are shown before "View more". */
+/** Everything the user can pick instead of typing. The first [COMMON] interests are shown before "View more". */
 object Suggestions {
     fun interests(lang: Lang): List<InterestIdea> = if (lang == Lang.BN) bangla else english
     fun sites(lang: Lang): List<SiteIdea> = if (lang == Lang.BN) banglaSites else englishSites
     fun excluded(lang: Lang): List<String> = if (lang == Lang.BN) banglaExcluded else englishExcluded
+
+    const val COMMON = 20
+    const val BANGLADESH = "Bangladesh"
+    const val INTERNATIONAL = "International"
+    private const val REFUSED = "Popular, but refused the app when we tested"
+    private const val UNTESTED = "Not tested yet. The preview will show if it works."
 
     fun languageOf(text: String): Lang? = when {
         text.any { it in '\u0980'..'\u09FF' } -> Lang.BN
@@ -39,28 +45,28 @@ object Suggestions {
         idea("Sport", "Bangladesh cricket", "I follow the Bangladesh cricket team: matches, results, squads and player news.", "BCB, Tigers, Test match, ODI, T20"),
         idea("Public life", "Bangladesh politics", "I follow politics in Bangladesh: elections, parties, parliament and government decisions.", "election, parliament, cabinet, BNP, election commission"),
         idea("Work and study", "Jobs and recruitment", "I look for news about job openings, recruitment tests and changes in the job market in Bangladesh.", "job circular, recruitment, BCS, vacancy, salary"),
+        idea("Public life", "World affairs", "I follow major world events: wars, diplomacy and elections in other countries.", "United Nations, ceasefire, sanctions, summit"),
+        idea("Sport", "Football", "I follow international and club football: results, transfers and tournaments.", "FIFA, World Cup, Champions League, Premier League"),
+        idea("Work and study", "Education and exams", "I follow school and university news in Bangladesh: admissions, exams, results and rules.", "HSC, SSC, admission test, university, results"),
+        idea("Life", "Health", "I follow health news: outbreaks, hospitals, medicines and practical medical advice.", "dengue, vaccine, hospital, WHO"),
+        idea("Public life", "Weather and disasters", "I want warnings and news about cyclones, floods, heat and heavy rain in Bangladesh.", "cyclone, flood, heatwave, BMD, warning"),
+        idea("Money", "Market prices", "I follow the prices of food and daily goods in Bangladesh, such as rice, onions and cooking oil.", "rice price, onion, cooking oil, TCB"),
         idea("Money", "Share market", "I follow the Dhaka share market: new listings, trading rules, company results and investors.", "DSE, CSE, IPO, BSEC, dividend"),
         idea("Money", "Gold and fuel prices", "I want to know when the price of gold, fuel, gas or electricity changes in Bangladesh.", "gold price, fuel price, LPG, electricity tariff"),
-        idea("Money", "Market prices", "I follow the prices of food and daily goods in Bangladesh, such as rice, onions and cooking oil.", "rice price, onion, cooking oil, TCB"),
+        idea("Technology", "Phones and gadgets", "I follow new smartphones, laptops and gadgets, with prices and reviews.", "smartphone, Android, iPhone, Samsung, review"),
+        idea("Life", "Film and television", "I follow new films, series and drama, including Bangladeshi cinema and streaming.", "Netflix, Dhallywood, Chorki, trailer"),
+        idea("Public life", "Dhaka traffic and transport", "I follow traffic, metro rail, roads and railways in Dhaka and across Bangladesh.", "metro rail, traffic, expressway, railway"),
+        idea("Work and study", "Study abroad and visas", "I follow scholarships, student visas and immigration rules for people from Bangladesh.", "scholarship, student visa, IELTS, immigration"),
+        idea("Work and study", "Overseas work and remittances", "I follow news for Bangladeshi workers abroad: labour markets, rules and sending money home.", "remittance, migrant workers, manpower, Saudi Arabia, Malaysia"),
+        idea("Life", "Farming", "I follow farming in Bangladesh: crops, prices, seeds, fertiliser and weather for farmers.", "paddy, fertiliser, harvest, fisheries"),
         idea("Money", "Tax and customs", "I follow income tax, VAT and customs rules in Bangladesh and the deadlines that affect me.", "income tax, VAT, NBR, tax return, customs duty"),
         idea("Money", "Garments and exports", "I follow Bangladesh's garment industry and exports: orders, wages, tariffs and factories.", "RMG, BGMEA, export, tariff, wages"),
         idea("Money", "Startups", "I follow startups: funding, new products and founders, especially in Bangladesh and South Asia.", "startup, funding, venture capital, founder"),
-        idea("Technology", "Phones and gadgets", "I follow new smartphones, laptops and gadgets, with prices and reviews.", "smartphone, Android, iPhone, Samsung, review"),
         idea("Technology", "Cyber security", "I follow data leaks, online fraud and software flaws that I should protect myself from.", "data breach, hacking, malware, phishing"),
         idea("Technology", "Software development", "I follow news for programmers: languages, frameworks, tools and important releases.", "programming, open source, Android, developer"),
         idea("Technology", "Space and science", "I follow discoveries in science and missions to space.", "NASA, SpaceX, satellite, research"),
-        idea("Sport", "Football", "I follow international and club football: results, transfers and tournaments.", "FIFA, World Cup, Champions League, Premier League"),
         idea("Sport", "Bangladesh football", "I follow football in Bangladesh: the national teams, the league and SAFF tournaments.", "BFF, SAFF, Bangladesh Premier League"),
-        idea("Public life", "Weather and disasters", "I want warnings and news about cyclones, floods, heat and heavy rain in Bangladesh.", "cyclone, flood, heatwave, BMD, warning"),
-        idea("Public life", "Dhaka traffic and transport", "I follow traffic, metro rail, roads and railways in Dhaka and across Bangladesh.", "metro rail, traffic, expressway, railway"),
-        idea("Public life", "World affairs", "I follow major world events: wars, diplomacy and elections in other countries.", "United Nations, ceasefire, sanctions, summit"),
         idea("Public life", "Climate and environment", "I follow climate change, air pollution, rivers and nature, especially in Bangladesh.", "climate change, air pollution, river erosion, COP"),
-        idea("Work and study", "Education and exams", "I follow school and university news in Bangladesh: admissions, exams, results and rules.", "HSC, SSC, admission test, university, results"),
-        idea("Work and study", "Study abroad and visas", "I follow scholarships, student visas and immigration rules for people from Bangladesh.", "scholarship, student visa, IELTS, immigration"),
-        idea("Work and study", "Overseas work and remittances", "I follow news for Bangladeshi workers abroad: labour markets, rules and sending money home.", "remittance, migrant workers, manpower, Saudi Arabia, Malaysia"),
-        idea("Life", "Health", "I follow health news: outbreaks, hospitals, medicines and practical medical advice.", "dengue, vaccine, hospital, WHO"),
-        idea("Life", "Farming", "I follow farming in Bangladesh: crops, prices, seeds, fertiliser and weather for farmers.", "paddy, fertiliser, harvest, fisheries"),
-        idea("Life", "Film and television", "I follow new films, series and drama, including Bangladeshi cinema and streaming.", "Netflix, Dhallywood, Chorki, trailer"),
         idea("Life", "Travel", "I look for travel news: places to visit, flights, costs and visa-free destinations.", "Cox's Bazar, tourism, airline, Biman"),
     )
 
@@ -71,32 +77,70 @@ object Suggestions {
         idea("খেলা", "বাংলাদেশের ক্রিকেট", "বাংলাদেশ ক্রিকেট দলের ম্যাচ, ফলাফল, দল নির্বাচন ও খেলোয়াড়দের খবর আমি অনুসরণ করি।", "বিসিবি, টেস্ট, ওয়ানডে, টি-টোয়েন্টি, বিপিএল"),
         idea("দেশ ও বিশ্ব", "বাংলাদেশের রাজনীতি", "বাংলাদেশের রাজনীতি, নির্বাচন, রাজনৈতিক দল, সংসদ ও সরকারের সিদ্ধান্তের খবর আমি অনুসরণ করি।", "নির্বাচন, সংসদ, মন্ত্রিসভা, বিএনপি, নির্বাচন কমিশন"),
         idea("কাজ ও পড়াশোনা", "চাকরি ও নিয়োগ", "চাকরির বিজ্ঞপ্তি, নিয়োগ পরীক্ষা ও চাকরির বাজারের পরিবর্তনের খবর আমি খুঁজি।", "নিয়োগ বিজ্ঞপ্তি, বিসিএস, পিএসসি, নিয়োগ পরীক্ষা"),
+        idea("দেশ ও বিশ্ব", "বিশ্ব সংবাদ", "যুদ্ধ, কূটনীতি ও অন্য দেশের নির্বাচনসহ বিশ্বের বড় ঘটনার খবর আমি অনুসরণ করি।", "জাতিসংঘ, যুদ্ধবিরতি, নিষেধাজ্ঞা, গাজা, ইউক্রেন"),
+        idea("খেলা", "ফুটবল", "আন্তর্জাতিক ও ক্লাব ফুটবলের ফলাফল, দলবদল ও টুর্নামেন্টের খবর আমি অনুসরণ করি।", "ফিফা, বিশ্বকাপ, চ্যাম্পিয়নস লিগ, আর্জেন্টিনা, ব্রাজিল"),
+        idea("কাজ ও পড়াশোনা", "শিক্ষা ও পরীক্ষা", "স্কুল, কলেজ ও বিশ্ববিদ্যালয়ের ভর্তি, পরীক্ষা, ফলাফল ও নিয়মের খবর আমি অনুসরণ করি।", "এইচএসসি, এসএসসি, ভর্তি পরীক্ষা, ফলাফল"),
+        idea("জীবন", "স্বাস্থ্য", "রোগের প্রাদুর্ভাব, হাসপাতাল, ওষুধ ও স্বাস্থ্য পরামর্শের খবর আমি পড়তে চাই।", "ডেঙ্গু, টিকা, হাসপাতাল, স্বাস্থ্য অধিদপ্তর"),
+        idea("দেশ ও বিশ্ব", "আবহাওয়া ও দুর্যোগ", "ঘূর্ণিঝড়, বন্যা, তাপপ্রবাহ ও ভারী বৃষ্টির সতর্কতা ও খবর আমি জানতে চাই।", "ঘূর্ণিঝড়, বন্যা, তাপপ্রবাহ, আবহাওয়া অধিদপ্তর"),
+        idea("অর্থ", "বাজারদর", "চাল, পেঁয়াজ, ভোজ্যতেলসহ নিত্যপণ্যের দামের খবর আমি অনুসরণ করি।", "চালের দাম, পেঁয়াজ, ভোজ্যতেল, টিসিবি"),
         idea("অর্থ", "শেয়ারবাজার", "শেয়ারবাজারে নতুন কোম্পানি, লেনদেনের নিয়ম, কোম্পানির মুনাফা ও বিনিয়োগকারীদের খবর আমি অনুসরণ করি।", "ডিএসই, সিএসই, আইপিও, বিএসইসি, লভ্যাংশ"),
         idea("অর্থ", "সোনা ও জ্বালানির দাম", "দেশে সোনা, জ্বালানি তেল, গ্যাস বা বিদ্যুতের দাম কখন বদলায়, আমি তা জানতে চাই।", "সোনার দাম, জ্বালানি তেল, এলপিজি, বিদ্যুতের দাম"),
-        idea("অর্থ", "বাজারদর", "চাল, পেঁয়াজ, ভোজ্যতেলসহ নিত্যপণ্যের দামের খবর আমি অনুসরণ করি।", "চালের দাম, পেঁয়াজ, ভোজ্যতেল, টিসিবি"),
+        idea("প্রযুক্তি", "ফোন ও গ্যাজেট", "নতুন স্মার্টফোন, ল্যাপটপ ও গ্যাজেটের দাম ও পর্যালোচনার খবর আমি পড়তে চাই।", "স্মার্টফোন, আইফোন, অ্যান্ড্রয়েড, স্যামসাং"),
+        idea("জীবন", "চলচ্চিত্র ও নাটক", "নতুন সিনেমা, ওয়েব সিরিজ ও নাটকের খবর আমি পড়তে চাই।", "ঢালিউড, নেটফ্লিক্স, চরকি, ট্রেলার"),
+        idea("দেশ ও বিশ্ব", "যানজট ও যোগাযোগ", "ঢাকা ও সারা দেশের যানজট, মেট্রোরেল, সড়ক ও রেলের খবর আমি অনুসরণ করি।", "মেট্রোরেল, যানজট, এক্সপ্রেসওয়ে, ট্রেন"),
+        idea("কাজ ও পড়াশোনা", "বিদেশে পড়াশোনা ও ভিসা", "বৃত্তি, শিক্ষার্থী ভিসা ও অভিবাসনের নিয়মের খবর আমি খুঁজি।", "বৃত্তি, শিক্ষার্থী ভিসা, আইইএলটিএস"),
+        idea("কাজ ও পড়াশোনা", "প্রবাস ও রেমিট্যান্স", "প্রবাসী কর্মীদের শ্রমবাজার, নিয়মকানুন ও দেশে টাকা পাঠানোর খবর আমি অনুসরণ করি।", "রেমিট্যান্স, প্রবাসী আয়, শ্রমবাজার, সৌদি আরব, মালয়েশিয়া"),
+        idea("জীবন", "কৃষি", "ফসল, সার, বীজ, মাছ চাষ ও কৃষকের দামের খবর আমি অনুসরণ করি।", "ধান, সার, ফলন, মাছ চাষ"),
         idea("অর্থ", "কর ও শুল্ক", "আয়কর, ভ্যাট ও শুল্কের নিয়ম এবং রিটার্ন জমার সময়সীমার খবর আমি অনুসরণ করি।", "আয়কর, ভ্যাট, এনবিআর, রিটার্ন, শুল্ক"),
         idea("অর্থ", "পোশাকশিল্প ও রপ্তানি", "বাংলাদেশের তৈরি পোশাকশিল্প ও রপ্তানির খবর, যেমন ক্রয়াদেশ, মজুরি, শুল্ক ও কারখানা, আমি অনুসরণ করি।", "তৈরি পোশাক, বিজিএমইএ, রপ্তানি, মজুরি"),
         idea("অর্থ", "স্টার্টআপ", "নতুন উদ্যোগ, বিনিয়োগ ও উদ্যোক্তাদের খবর আমি অনুসরণ করি।", "স্টার্টআপ, বিনিয়োগ, উদ্যোক্তা"),
-        idea("প্রযুক্তি", "ফোন ও গ্যাজেট", "নতুন স্মার্টফোন, ল্যাপটপ ও গ্যাজেটের দাম ও পর্যালোচনার খবর আমি পড়তে চাই।", "স্মার্টফোন, আইফোন, অ্যান্ড্রয়েড, স্যামসাং"),
         idea("প্রযুক্তি", "সাইবার নিরাপত্তা", "তথ্য ফাঁস, অনলাইন প্রতারণা ও সাইবার হামলার খবর আমি জানতে চাই, যাতে সতর্ক থাকতে পারি।", "সাইবার হামলা, হ্যাকিং, তথ্য ফাঁস, প্রতারণা"),
         idea("প্রযুক্তি", "বিজ্ঞান ও মহাকাশ", "বিজ্ঞানের নতুন আবিষ্কার ও মহাকাশ অভিযানের খবর আমি অনুসরণ করি।", "নাসা, স্পেসএক্স, গবেষণা, মহাকাশ"),
-        idea("খেলা", "ফুটবল", "আন্তর্জাতিক ও ক্লাব ফুটবলের ফলাফল, দলবদল ও টুর্নামেন্টের খবর আমি অনুসরণ করি।", "ফিফা, বিশ্বকাপ, চ্যাম্পিয়নস লিগ, আর্জেন্টিনা, ব্রাজিল"),
         idea("খেলা", "বাংলাদেশের ফুটবল", "বাংলাদেশের জাতীয় ফুটবল দল, নারী দল, ঘরোয়া লিগ ও সাফ টুর্নামেন্টের খবর আমি অনুসরণ করি।", "বাফুফে, সাফ, ফেডারেশন কাপ"),
-        idea("দেশ ও বিশ্ব", "আবহাওয়া ও দুর্যোগ", "ঘূর্ণিঝড়, বন্যা, তাপপ্রবাহ ও ভারী বৃষ্টির সতর্কতা ও খবর আমি জানতে চাই।", "ঘূর্ণিঝড়, বন্যা, তাপপ্রবাহ, আবহাওয়া অধিদপ্তর"),
-        idea("দেশ ও বিশ্ব", "যানজট ও যোগাযোগ", "ঢাকা ও সারা দেশের যানজট, মেট্রোরেল, সড়ক ও রেলের খবর আমি অনুসরণ করি।", "মেট্রোরেল, যানজট, এক্সপ্রেসওয়ে, ট্রেন"),
-        idea("দেশ ও বিশ্ব", "বিশ্ব সংবাদ", "যুদ্ধ, কূটনীতি ও অন্য দেশের নির্বাচনসহ বিশ্বের বড় ঘটনার খবর আমি অনুসরণ করি।", "জাতিসংঘ, যুদ্ধবিরতি, নিষেধাজ্ঞা, গাজা, ইউক্রেন"),
         idea("দেশ ও বিশ্ব", "জলবায়ু ও পরিবেশ", "জলবায়ু পরিবর্তন, বায়ুদূষণ, নদী ও প্রকৃতির খবর আমি অনুসরণ করি।", "জলবায়ু পরিবর্তন, বায়ুদূষণ, নদীভাঙন"),
-        idea("কাজ ও পড়াশোনা", "শিক্ষা ও পরীক্ষা", "স্কুল, কলেজ ও বিশ্ববিদ্যালয়ের ভর্তি, পরীক্ষা, ফলাফল ও নিয়মের খবর আমি অনুসরণ করি।", "এইচএসসি, এসএসসি, ভর্তি পরীক্ষা, ফলাফল"),
-        idea("কাজ ও পড়াশোনা", "বিদেশে পড়াশোনা ও ভিসা", "বৃত্তি, শিক্ষার্থী ভিসা ও অভিবাসনের নিয়মের খবর আমি খুঁজি।", "বৃত্তি, শিক্ষার্থী ভিসা, আইইএলটিএস"),
-        idea("কাজ ও পড়াশোনা", "প্রবাস ও রেমিট্যান্স", "প্রবাসী কর্মীদের শ্রমবাজার, নিয়মকানুন ও দেশে টাকা পাঠানোর খবর আমি অনুসরণ করি।", "রেমিট্যান্স, প্রবাসী আয়, শ্রমবাজার, সৌদি আরব, মালয়েশিয়া"),
-        idea("জীবন", "স্বাস্থ্য", "রোগের প্রাদুর্ভাব, হাসপাতাল, ওষুধ ও স্বাস্থ্য পরামর্শের খবর আমি পড়তে চাই।", "ডেঙ্গু, টিকা, হাসপাতাল, স্বাস্থ্য অধিদপ্তর"),
-        idea("জীবন", "কৃষি", "ফসল, সার, বীজ, মাছ চাষ ও কৃষকের দামের খবর আমি অনুসরণ করি।", "ধান, সার, ফলন, মাছ চাষ"),
-        idea("জীবন", "চলচ্চিত্র ও নাটক", "নতুন সিনেমা, ওয়েব সিরিজ ও নাটকের খবর আমি পড়তে চাই।", "ঢালিউড, নেটফ্লিক্স, চরকি, ট্রেলার"),
         idea("জীবন", "ভ্রমণ", "বেড়ানোর জায়গা, ফ্লাইট, খরচ ও ভিসার খবর আমি খুঁজি।", "কক্সবাজার, পর্যটন, বিমান, ফ্লাইট"),
     )
 
     private val englishExcluded = listOf("horoscope", "lottery", "betting", "sponsored", "celebrity gossip", "live blog", "quiz", "obituary", "crossword", "coupon", "casino")
     private val banglaExcluded = listOf("রাশিফল", "লটারি", "জুয়া", "কুইজ", "শোক সংবাদ", "আজকের রাশি", "ধর্ষণ", "আত্মহত্যা", "ক্যাসিনো").map(Text::clean)
+
+    /** Widely read sites, 15 from Bangladesh and 5 international. An editorial choice, not a measured ranking. A note says what a test could not confirm. */
+    val topSites = listOf(
+        SiteIdea(BANGLADESH, "প্রথম আলো (Prothom Alo)", "https://www.prothomalo.com/"),
+        SiteIdea(BANGLADESH, "বিডিনিউজ টোয়েন্টিফোর (bdnews24)", "https://bangla.bdnews24.com/"),
+        SiteIdea(BANGLADESH, "The Daily Star", "https://www.thedailystar.net/"),
+        SiteIdea(BANGLADESH, "মানবজমিন (Manab Zamin)", "https://www.mzamin.com/"),
+        SiteIdea(BANGLADESH, "এনটিভি (NTV)", "https://www.ntvbd.com/"),
+        SiteIdea(BANGLADESH, "চ্যানেল আই (Channel i)", "https://www.channelionline.com/rss.xml"),
+        SiteIdea(BANGLADESH, "ঢাকা পোস্ট (Dhaka Post)", "https://www.dhakapost.com/"),
+        SiteIdea(BANGLADESH, "বাংলানিউজ (Banglanews24)", "https://www.banglanews24.com/"),
+        SiteIdea(BANGLADESH, "The Business Standard", "https://www.tbsnews.net/"),
+        SiteIdea(BANGLADESH, "The Financial Express", "https://thefinancialexpress.com.bd/"),
+        SiteIdea(BANGLADESH, "ঢাকা মেইল (Dhaka Mail)", "https://dhakamail.com/"),
+        SiteIdea(BANGLADESH, "আজকের পত্রিকা (Ajker Patrika)", "https://www.ajkerpatrika.com/feed"),
+        SiteIdea(BANGLADESH, "রাইজিংবিডি (Risingbd)", "https://www.risingbd.com/"),
+        SiteIdea(BANGLADESH, "Prothom Alo English", "https://en.prothomalo.com/"),
+        SiteIdea(BANGLADESH, "bdnews24 English", "https://bdnews24.com/"),
+        SiteIdea(INTERNATIONAL, "BBC News", "https://feeds.bbci.co.uk/news/world/rss.xml", UNTESTED),
+        SiteIdea(INTERNATIONAL, "Al Jazeera", "https://www.aljazeera.com/xml/rss/all.xml"),
+        SiteIdea(INTERNATIONAL, "The Guardian", "https://www.theguardian.com/world/rss", UNTESTED),
+        SiteIdea(INTERNATIONAL, "Euronews", "https://www.euronews.com/rss"),
+        SiteIdea(INTERNATIONAL, "TechCrunch", "https://techcrunch.com/feed/"),
+    )
+
+    /** Popular sites that turned the app away when it was tested. Listed so the user can try, and never worked around. */
+    val refusedSites = listOf(
+        SiteIdea(REFUSED, "যুগান্তর (Jugantor)", "https://www.jugantor.com/"),
+        SiteIdea(REFUSED, "কালের কণ্ঠ (Kaler Kantho)", "https://www.kalerkantho.com/"),
+        SiteIdea(REFUSED, "বাংলাদেশ প্রতিদিন (Bangladesh Pratidin)", "https://www.bd-pratidin.com/"),
+        SiteIdea(REFUSED, "সমকাল (Samakal)", "https://samakal.com/"),
+        SiteIdea(REFUSED, "ইত্তেফাক (Ittefaq)", "https://www.ittefaq.com.bd/"),
+        SiteIdea(REFUSED, "জাগো নিউজ (Jago News)", "https://www.jagonews24.com/"),
+        SiteIdea(REFUSED, "বাংলা ট্রিবিউন (Bangla Tribune)", "https://www.banglatribune.com/"),
+        SiteIdea(REFUSED, "যমুনা টিভি (Jamuna TV)", "https://www.jamuna.tv/"),
+        SiteIdea(REFUSED, "Dhaka Tribune", "https://www.dhakatribune.com/"),
+        SiteIdea(REFUSED, "New Age", "https://www.newagebd.net/"),
+    )
 
     // Each address was read successfully by this app before it was added. See SitesTest.
     private val englishSites = listOf(

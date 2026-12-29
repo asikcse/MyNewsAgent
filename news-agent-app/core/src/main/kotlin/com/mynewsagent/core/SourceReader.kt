@@ -46,6 +46,9 @@ class SourceReader(private val web: WebClient, private val now: () -> Long = Sys
         /** Stop opening articles at this time. The rest are picked up by the next check. */
         until: Long = Long.MAX_VALUE,
         known: suspend (url: String) -> KnownArticle?,
+        /** The headlines this check will look at, before any of them is opened. */
+        onListed: suspend (List<Candidate>) -> Unit = {},
+        onOpening: suspend (Candidate) -> Unit = {},
         onArticle: suspend (FetchedArticle) -> Unit = {},
     ): SourceResult {
         val page = when (val r = web.get(source.url, source.approvedHosts)) {
@@ -64,9 +67,12 @@ class SourceReader(private val web: WebClient, private val now: () -> Long = Sys
         val pending = mutableSetOf<String>()
         val articles = mutableListOf<FetchedArticle>()
         var restricted = 0
-        for (c in candidates.sortedByDescending { it.publishedAt ?: Long.MAX_VALUE }.take(limit)) {
+        val listed = candidates.sortedByDescending { it.publishedAt ?: Long.MAX_VALUE }.take(limit)
+        onListed(listed)
+        for (c in listed) {
             if (now() >= until) break
             if (!needsReading(c, known(c.url), source.kind)) continue
+            onOpening(c)
             val article = read(c, source) { r ->
                 if (r is FetchResult.NeedsHost) pending += r.host
                 if (r is FetchResult.Restricted) restricted++
