@@ -1,0 +1,540 @@
+{
+ "topics": [
+  {
+   "id": "pay",
+   "name": "Digital payments",
+   "description": "I follow changes affecting how merchants receive wallet payments in Bangladesh.",
+   "keywords": [
+    "Bangla QR",
+    "merchant settlement"
+   ],
+   "split": "cal"
+  },
+  {
+   "id": "ev",
+   "name": "Electric vehicles",
+   "description": "News about electric cars, batteries and charging networks.",
+   "keywords": [
+    "EV",
+    "charging station"
+   ],
+   "split": "cal"
+  },
+  {
+   "id": "cric",
+   "name": "Bangladesh cricket",
+   "description": "I want updates on the Bangladesh national cricket team, squads, injuries and match results.",
+   "keywords": [
+    "Tigers",
+    "BCB"
+   ],
+   "split": "cal"
+  },
+  {
+   "id": "flood",
+   "name": "Flood warnings",
+   "description": "I care about floods, river levels and evacuation in Bangladesh and north-east India.",
+   "keywords": [
+    "Teesta",
+    "flood forecast"
+   ],
+   "split": "cal"
+  },
+  {
+   "id": "ai",
+   "name": "AI on phones",
+   "description": "Small machine learning models that run directly on phones without the cloud.",
+   "keywords": [
+    "on-device",
+    "quantization"
+   ],
+   "split": "cal"
+  },
+  {
+   "id": "rmg",
+   "name": "Garment industry",
+   "description": "Orders, wages and factory safety in the ready-made garment sector.",
+   "keywords": [
+    "BGMEA",
+    "RMG"
+   ],
+   "split": "test"
+  },
+  {
+   "id": "sec",
+   "name": "Cybersecurity",
+   "description": "Data breaches, software vulnerabilities and ransomware attacks that companies need to patch.",
+   "keywords": [
+    "zero-day",
+    "CVE"
+   ],
+   "split": "test"
+  },
+  {
+   "id": "space",
+   "name": "Space exploration",
+   "description": "Rocket launches, Moon and Mars missions, and new space telescopes.",
+   "keywords": [
+    "NASA",
+    "lunar lander"
+   ],
+   "split": "test"
+  },
+  {
+   "id": "health",
+   "name": "Dengue and public health",
+   "description": "I follow dengue outbreaks, hospital capacity and vaccination campaigns.",
+   "keywords": [
+    "dengue",
+    "DGHS"
+   ],
+   "split": "test"
+  },
+  {
+   "id": "start",
+   "name": "Startup funding",
+   "description": "Investments and funding rounds raised by South Asian startups.",
+   "keywords": [
+    "Series A",
+    "seed round"
+   ],
+   "split": "test"
+  }
+ ],
+ "articles": [
+  {
+   "id": "a00",
+   "labels": [
+    "pay"
+   ],
+   "title": "Wallet provider tests same-day payouts for shops",
+   "text": "A wallet provider in Bangladesh is testing same-day payouts to participating shops. The pilot starts Monday and covers 50 shops."
+  },
+  {
+   "id": "a01",
+   "labels": [
+    "pay"
+   ],
+   "title": "Central bank caps fees shopkeepers pay on QR transactions",
+   "text": "Bangladesh Bank has set a ceiling on the fee that small retailers pay when customers scan a code to buy goods. The limit takes effect in March. Retail associations said the charge had discouraged traders from accepting mobile money."
+  },
+  {
+   "id": "a02",
+   "labels": [
+    "pay"
+   ],
+   "title": "bKash and Nagad merchants to share one code",
+   "text": "Shops will soon need to display only one code to accept money from any mobile wallet. Interoperability testing among providers ends this month, officials in Dhaka said."
+  },
+  {
+   "id": "a03",
+   "labels": [
+    "pay"
+   ],
+   "title": "Traders complain of delayed mobile money transfers",
+   "text": "Grocers in Chattogram say money customers pay through mobile wallets is taking up to three days to reach their bank accounts. The provider blamed a system upgrade and promised to clear the backlog by Thursday."
+  },
+  {
+   "id": "a04",
+   "labels": [],
+   "title": "Ten gifts to buy this Eid",
+   "text": "Our shopping guide rounds up panjabis, sandals and perfumes for every budget. The leather sandals are the pick of the bunch. Delivery takes three days inside Dhaka. Returns are accepted within a week. We accept cash, cards and Bangla QR."
+  },
+  {
+   "id": "a05",
+   "labels": [],
+   "title": "Best rooftop restaurants in Dhaka",
+   "text": "From kebabs to seafood, these rooftops have the best evening views in Gulshan and Banani. Booking ahead is wise on weekends. Most accept cards and Bangla QR."
+  },
+  {
+   "id": "a06",
+   "labels": [],
+   "title": "Central bank holds interest rate at 10 percent",
+   "text": "Bangladesh Bank kept its policy rate unchanged on Sunday, citing stubborn food inflation. Economists expect the first cut in the second half of the year."
+  },
+  {
+   "id": "a07",
+   "labels": [],
+   "title": "Remittance inflows rise in November",
+   "text": "Bangladeshis working abroad sent home more money in November than a year earlier, helped by a stable exchange rate, according to official figures."
+  },
+  {
+   "id": "a08",
+   "labels": [
+    "ev"
+   ],
+   "title": "Carmaker opens battery plant in Thailand",
+   "text": "The factory will build lithium iron phosphate packs for 150,000 electric cars a year. Production starts in June and will supply markets across South-East Asia."
+  },
+  {
+   "id": "a09",
+   "labels": [
+    "ev"
+   ],
+   "title": "Highway rest stops to get fast chargers",
+   "text": "The roads agency will install 80 rapid chargers at rest areas so that drivers of plug-in vehicles can travel between major cities. The first sites open this summer."
+  },
+  {
+   "id": "a10",
+   "labels": [
+    "ev"
+   ],
+   "title": "Solid-state cells double range in road test",
+   "text": "A prototype car travelled 1,000 kilometres on a single charge using solid-state cells. Engineers cautioned that manufacturing costs remain several times higher than for lithium-ion packs."
+  },
+  {
+   "id": "a11",
+   "labels": [],
+   "title": "Used petrol car prices slide",
+   "text": "Prices of second-hand petrol saloons fell for a third month as import duties eased, dealers said."
+  },
+  {
+   "id": "a12",
+   "labels": [],
+   "title": "City bus drivers strike over pay",
+   "text": "Bus drivers walked out on Tuesday morning, leaving commuters stranded. The union wants a 12 percent raise. An EV rally planned for the same day was unaffected."
+  },
+  {
+   "id": "a13",
+   "labels": [],
+   "title": "New phone lasts two days on one charge",
+   "text": "The handset pairs a 7,000 mAh battery with a bright display. It charges fully in 40 minutes and goes on sale next week."
+  },
+  {
+   "id": "a14",
+   "labels": [
+    "cric"
+   ],
+   "title": "Mehidy to lead side in Sri Lanka series",
+   "text": "The all-rounder will captain Bangladesh in the three-match ODI series after the regular skipper was ruled out with a hamstring strain. The squad flies to Colombo on Friday."
+  },
+  {
+   "id": "a15",
+   "labels": [
+    "cric"
+   ],
+   "title": "Taskin's five wickets seal Test win in Sylhet",
+   "text": "The fast bowler took 5 for 48 as Bangladesh beat Zimbabwe by 120 runs on the fourth day. The hosts lead the series 1-0."
+  },
+  {
+   "id": "a16",
+   "labels": [
+    "cric"
+   ],
+   "title": "Selectors drop two openers for Asia Cup",
+   "text": "The board named a 15-man squad for the Asia Cup in Dhaka, leaving out both openers after a poor run of scores. A 19-year-old left-hander earns his first call-up."
+  },
+  {
+   "id": "a17",
+   "labels": [],
+   "title": "Bengal tigers counted in Sundarbans survey",
+   "text": "Camera traps recorded 125 tigers in the mangrove forest, up from 114 in the last survey, the forest department said. Poaching patrols will be expanded."
+  },
+  {
+   "id": "a18",
+   "labels": [],
+   "title": "Dhaka club signs Brazilian striker",
+   "text": "The football club has signed a forward from Sao Paulo on a two-year deal ahead of the Premier League season."
+  },
+  {
+   "id": "a19",
+   "labels": [],
+   "title": "England name squad for Ashes tour",
+   "text": "England picked four fast bowlers for the tour of Australia. The first Test starts in Perth in November."
+  },
+  {
+   "id": "a20",
+   "labels": [
+    "flood"
+   ],
+   "title": "Thousands leave homes as river tops danger mark",
+   "text": "Families in Lalmonirhat moved to shelters after the water rose 30 centimetres above the danger level overnight. Schools have been closed until Sunday."
+  },
+  {
+   "id": "a21",
+   "labels": [
+    "flood"
+   ],
+   "title": "Assam embankment breach submerges 60 villages",
+   "text": "A breach in the Brahmaputra embankment inundated farmland and cut off roads. Rescue teams used boats to reach stranded residents."
+  },
+  {
+   "id": "a22",
+   "labels": [
+    "flood"
+   ],
+   "title": "Heavy upstream rain raises risk for Sylhet",
+   "text": "Forecasters said water levels in the Surma and Kushiyara may cross the danger mark within 48 hours. Local officials are preparing boats and dry food."
+  },
+  {
+   "id": "a23",
+   "labels": [],
+   "title": "Teesta express train gets new coaches",
+   "text": "The Teesta Express will run with 12 new coaches from January, the railway said. Ticket prices will not change."
+  },
+  {
+   "id": "a24",
+   "labels": [],
+   "title": "Investors flood into gold",
+   "text": "Gold hit a record as investors flooded into safe assets amid worries about trade."
+  },
+  {
+   "id": "a25",
+   "labels": [],
+   "title": "Dhaka air quality worst in the world on Monday",
+   "text": "The capital topped the global list of polluted cities with an index score of 290. Doctors advised residents to wear masks."
+  },
+  {
+   "id": "a26",
+   "labels": [
+    "ai"
+   ],
+   "title": "Open model fits in one gigabyte of phone memory",
+   "text": "Researchers released a compact language model that answers questions on a mid-range handset with no internet connection. The weights were compressed to four bits."
+  },
+  {
+   "id": "a27",
+   "labels": [
+    "ai"
+   ],
+   "title": "Chip maker says handset can transcribe calls offline",
+   "text": "The new mobile processor runs speech recognition locally, so recordings never leave the device. The company claims it uses a third less power than the last generation."
+  },
+  {
+   "id": "a28",
+   "labels": [
+    "ai"
+   ],
+   "title": "Keyboard app moves its suggestions off the server",
+   "text": "Text predictions will now be computed by a neural network stored on the user's phone, the developer said, ending the practice of sending typed words to data centres."
+  },
+  {
+   "id": "a29",
+   "labels": [],
+   "title": "Tech giant to build 5 billion dollar data centre",
+   "text": "The campus will host cloud servers used to train very large AI models. Construction begins next year and local officials expect 400 permanent jobs."
+  },
+  {
+   "id": "a30",
+   "labels": [],
+   "title": "Folding phone review: gorgeous but fragile",
+   "text": "The hinge feels sturdier, but the inner screen scratched within a week. Cameras are excellent in daylight. It has some on-device photo tools too."
+  },
+  {
+   "id": "a31",
+   "labels": [],
+   "title": "Regulators weigh rules for AI chatbots",
+   "text": "Lawmakers heard evidence on whether chatbot makers should verify users' ages. A draft bill is expected in spring."
+  },
+  {
+   "id": "a32",
+   "labels": [
+    "rmg"
+   ],
+   "title": "Clothing makers win larger orders from European retailers",
+   "text": "Apparel exporters in Gazipur say European brands have raised orders for spring by about 8 percent. Factories are hiring again after a slow year."
+  },
+  {
+   "id": "a33",
+   "labels": [
+    "rmg"
+   ],
+   "title": "Wage board proposes higher minimum pay for sewing workers",
+   "text": "The panel recommended raising the monthly minimum for apparel workers. Unions said the figure falls short of living costs, while owners called it unaffordable."
+  },
+  {
+   "id": "a34",
+   "labels": [
+    "rmg"
+   ],
+   "title": "Inspectors shut knitwear plant over blocked fire exits",
+   "text": "Safety inspectors closed a knitwear factory in Narayanganj after finding two locked emergency exits. The owner has 30 days to fix the problems."
+  },
+  {
+   "id": "a35",
+   "labels": [],
+   "title": "Five ways to style a denim jacket",
+   "text": "Layer it over a knit dress or pair it with tailored trousers. Vintage washes are back this winter, stylists say."
+  },
+  {
+   "id": "a36",
+   "labels": [],
+   "title": "Pharmaceutical exports reach new markets",
+   "text": "Drug makers shipped medicines to 12 additional countries this year, the industry association said. The BGMEA president attended the ceremony."
+  },
+  {
+   "id": "a37",
+   "labels": [],
+   "title": "Tea workers resume work after talks",
+   "text": "Workers at tea gardens in Moulvibazar returned to work after a deal on daily pay was reached."
+  },
+  {
+   "id": "a38",
+   "labels": [
+    "sec"
+   ],
+   "title": "Hospital network pays to unlock its files",
+   "text": "Criminals encrypted patient records and demanded payment. The hospital group confirmed it paid and said systems were being restored from backups."
+  },
+  {
+   "id": "a39",
+   "labels": [
+    "sec"
+   ],
+   "title": "Router maker urges owners to update after flaw found",
+   "text": "Attackers can take over the devices remotely without a password. The company released fixed firmware on Wednesday and said the bug was already being exploited."
+  },
+  {
+   "id": "a40",
+   "labels": [
+    "sec"
+   ],
+   "title": "Airline says 4 million customer records stolen",
+   "text": "Names, phone numbers and passport details were copied from a supplier's database. The airline has informed regulators."
+  },
+  {
+   "id": "a41",
+   "labels": [],
+   "title": "Museum tightens security after painting theft",
+   "text": "Guards were doubled after thieves took a painting worth 2 million euros through a skylight."
+  },
+  {
+   "id": "a42",
+   "labels": [],
+   "title": "National security adviser visits Delhi",
+   "text": "The adviser discussed border management and trade during a two-day visit."
+  },
+  {
+   "id": "a43",
+   "labels": [],
+   "title": "Laptop buying guide for students",
+   "text": "We tested nine laptops for battery life and typing comfort. Install updates promptly: a CVE affected one model last year."
+  },
+  {
+   "id": "a44",
+   "labels": [
+    "space"
+   ],
+   "title": "Private craft touches down near Moon's south pole",
+   "text": "The robotic spacecraft landed upright and returned its first images. It carries a drill to look for ice below the surface."
+  },
+  {
+   "id": "a45",
+   "labels": [
+    "space"
+   ],
+   "title": "Heavy booster lifts off on ninth test flight",
+   "text": "The vehicle reached orbit and splashed down in the Indian Ocean. Engineers will study heat-shield data before trying to catch the upper stage."
+  },
+  {
+   "id": "a46",
+   "labels": [
+    "space"
+   ],
+   "title": "Observatory spots water vapour on distant planet",
+   "text": "Astronomers using the orbiting infrared observatory detected water vapour around a planet 120 light years away."
+  },
+  {
+   "id": "a47",
+   "labels": [],
+   "title": "Office space demand recovers in Dhaka",
+   "text": "Rents in Gulshan rose 6 percent as companies leased more floors, a property consultant said."
+  },
+  {
+   "id": "a48",
+   "labels": [],
+   "title": "Lunar New Year travel rush begins",
+   "text": "Rail stations across China were packed as millions headed home for the holiday."
+  },
+  {
+   "id": "a49",
+   "labels": [],
+   "title": "NASA cap becomes surprise fashion hit",
+   "text": "The retro logo cap has sold out in several stores. Teenagers say they like the colours."
+  },
+  {
+   "id": "a50",
+   "labels": [
+    "health"
+   ],
+   "title": "Mosquito-borne fever fills wards in Dhaka",
+   "text": "Hospitals admitted 900 new patients with the viral fever in a day. Doctors asked for more beds and saline."
+  },
+  {
+   "id": "a51",
+   "labels": [
+    "health"
+   ],
+   "title": "Girls to get cervical cancer jab at school",
+   "text": "The immunisation drive will reach girls aged 10 to 14 in all divisions from October. Health workers will also visit communities for those out of school."
+  },
+  {
+   "id": "a52",
+   "labels": [
+    "health"
+   ],
+   "title": "Dengue deaths pass last year's total",
+   "text": "Seven more people died of dengue on Saturday, taking this year's toll above last year's. Most of the deaths were in Barishal and Dhaka."
+  },
+  {
+   "id": "a53",
+   "labels": [],
+   "title": "Hospital drama returns for third season",
+   "text": "The popular television series returns on Friday with a new cast. A dengue storyline opens the first episode."
+  },
+  {
+   "id": "a54",
+   "labels": [],
+   "title": "Marathon runners take over Hatirjheel",
+   "text": "Some 6,000 runners took part in the half marathon on Friday morning."
+  },
+  {
+   "id": "a55",
+   "labels": [],
+   "title": "Yoga studio offers free classes",
+   "text": "A studio in Dhanmondi is offering free beginner classes every Saturday in January."
+  },
+  {
+   "id": "a56",
+   "labels": [
+    "start"
+   ],
+   "title": "Dhaka logistics firm raises 12 million dollars",
+   "text": "The delivery company will use the money from investors to expand to 20 districts. A Singapore venture fund led the deal."
+  },
+  {
+   "id": "a57",
+   "labels": [
+    "start"
+   ],
+   "title": "Pakistani farm-tech company secures backing from Gulf fund",
+   "text": "The two-year-old company, which rents drones to farmers, closed a 4 million dollar investment. It plans to hire engineers in Lahore."
+  },
+  {
+   "id": "a58",
+   "labels": [
+    "start"
+   ],
+   "title": "Indian edtech valued at 1 billion after new investment",
+   "text": "The tutoring platform's latest financing was led by an American pension fund. The founders keep a majority of votes."
+  },
+  {
+   "id": "a59",
+   "labels": [],
+   "title": "Government increases budget for rural roads",
+   "text": "The planning commission approved more money for rural roads and bridges in the north."
+  },
+  {
+   "id": "a60",
+   "labels": [],
+   "title": "Bakery series A slice of history",
+   "text": "A new book series, A Slice of History, traces how bakeries shaped old towns."
+  },
+  {
+   "id": "a61",
+   "labels": [],
+   "title": "Bank posts higher quarterly profit",
+   "text": "The lender reported a 9 percent rise in profit as loan growth picked up."
+  }
+ ]
+}
