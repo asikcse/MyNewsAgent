@@ -1,0 +1,11 @@
+# Release signing key: never commit
+news-agent-signing/
+*.jks
+*.keystore
+keystore.properties
+local.properties
+
+.gradle/
+.kotlin/
+build/
+*.apk
